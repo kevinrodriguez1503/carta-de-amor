@@ -1,0 +1,146 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta by myeya</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #f48fb1;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+   
+   
+   
+    <<h3>📅 22 de abril del 2026</h3>
+<h4>💌 Mi Querida popiaaaaa hermosa.</h4>
+
+<p>
+Mi amor, tanto que decirte que no ocuparía una carta sino miles. Mi amor, te amo como a nadie he amado. Déjame decirte que soy muy feliz a tu lado, que me llena de alegría tener a una persona tan especial como vos en mi vida. Sos lo más bonito que la vida me regaló. Cuando estoy a tu lado olvido todo. Esta conexión que tengo con vos es única. Me siento como un niño cuando estoy con vos. Mi lado más vulnerable lo saco cuando estoy con vos. Quiero poder darte todo lo que te mereces mi amor.
+</p>
+
+<p>
+Baby, a veces me pongo a pensar todo lo que hemos vivido y hemos pasado por mucho mi amor. Nunca ninguno de los dos se imaginó vivir todas esas experiencias. Jamás pensé que esa niña linda y coqueta que vi en la reunión se iba a convertir en una persona muy importante en mi vida.
+</p>
+
+<p>
+Mi Sofía hermosa, no tenés idea de lo que significás para mí. No tenés ni la menor idea del amor que te tengo. Estoy en un momento que ni yo mismo entiendo cómo se puede llegar a amar tanto a una persona.
+</p>
+
+<p>
+Me recuerdo cuando hablábamos por primera vez en chat, que desde el primer momento sentí todo natural con vos. Hablarte como si te conociera de años. Esas pláticas hasta la madrugada cuando recién nos conocíamos. O como cuando nos vimos por primera vez, que estaba nervioso y ansioso por verte.
+</p>
+
+<p>
+También recordar cuando te pedí si podía ser tu novio. Sé que en su momento no lo hice parecer especial, pero no tenés idea mi amor que todo eso me salió del corazón. Me nació decirte, no iba con ningún plan ni nada, solo surgió decirte y escuchar decirte que sí para mí fue muy especial.
+</p>
+
+<p>
+Y por último, hemos pasado por tanto mi amor. Tantas cosas buenas y malas hemos pasado, pero nada de eso nos ha detenido en lo que queremos como pareja. La vida nos puso una segunda oportunidad. Pienso yo que si Dios no ha separado nuestros caminos es porque tiene un objetivo.
+
+Prometo luchar por vos siempre cuando las cosas no vayan bien. Prometo estar para vos en todo momento, sea bueno o malo. Apoyarte incondicionalmente como novio, amigo y lo que querás que yo sea.
+
+Te amo mi Sofía, y mil veces te amo Sofía. Te amo amor de mi vida ♡
+</p>
+    </p>
+  </div>
+</div>
+<script>
+  const correctPassword = '0110';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+</body>
+</html>
